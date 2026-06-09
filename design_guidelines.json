@@ -1,0 +1,120 @@
+{
+  "project_name": "Logistics Control Tower",
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) with Archetype 1 functional nuances",
+  "design_philosophy": "Enterprise Command Center (SAP/Palantir). Crisp, data-dense, authoritative, hyper-functional. Heavy use of optical alignment, clear data grids, and color-coded semantic highlights against a sterile background to drive immediate operational insight.",
+  "typography": {
+    "font_families": {
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "scales": {
+      "h1": "text-2xl font-semibold tracking-tight leading-none",
+      "h2": "text-lg font-semibold tracking-tight leading-none",
+      "h3": "text-base font-medium",
+      "kpi_value": "text-3xl font-medium tracking-tighter font-mono",
+      "body": "text-sm leading-relaxed",
+      "small_label": "text-xs font-semibold uppercase tracking-[0.05em]"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#F8FAFC",
+      "card": "rgba(255, 255, 255, 0.9)",
+      "panel": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "muted": "#94A3B8"
+    },
+    "brand": {
+      "primary": "#1E3A8A",
+      "accent": "#2563EB",
+      "border": "rgba(226, 232, 240, 0.8)"
+    },
+    "status": {
+      "green_on_time": {
+        "text": "#15803D",
+        "bg": "#DCFCE7",
+        "border": "#86EFAC",
+        "map_marker": "#16A34A"
+      },
+      "yellow_warning": {
+        "text": "#B45309",
+        "bg": "#FEF3C7",
+        "border": "#FDE047",
+        "map_marker": "#D97706"
+      },
+      "red_delayed": {
+        "text": "#B91C1C",
+        "bg": "#FEE2E2",
+        "border": "#FCA5A5",
+        "map_marker": "#DC2626"
+      },
+      "blue_in_transit": {
+        "text": "#1D4ED8",
+        "bg": "#DBEAFE",
+        "border": "#93C5FD",
+        "map_marker": "#2563EB"
+      }
+    }
+  },
+  "layout": {
+    "strategy": "Control Room Grid (Mode B). Strict CSS Flex/Grid layout. 100vh h-screen to prevent main page scrolling.",
+    "structure": {
+      "header": "h-14 fixed top-0 w-full z-50 flex items-center justify-between px-4 border-b border-slate-200 bg-white/80 backdrop-blur-md shadow-sm",
+      "sidebar": "w-64 fixed left-0 top-14 bottom-0 border-r border-slate-200 bg-white/95 z-40 flex flex-col",
+      "main_content": "ml-64 mt-14 h-[calc(100vh-3.5rem)] flex flex-row overflow-hidden",
+      "center_map_area": "flex-1 relative flex flex-col bg-slate-50",
+      "right_panel": "w-80 border-l border-slate-200 bg-white/95 z-40 flex flex-col shadow-[-4px_0_15px_-3px_rgba(0,0,0,0.05)]",
+      "bottom_kpis": "absolute bottom-0 left-0 right-0 z-30 p-4 bg-white/80 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_15px_-3px_rgba(0,0,0,0.05)] flex flex-col gap-4 max-h-[40vh] overflow-y-auto"
+    }
+  },
+  "surfaces": {
+    "glass_cards": "bg-white/80 backdrop-blur-md shadow-sm border border-slate-200/50 rounded-lg",
+    "solid_cards": "bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow",
+    "map_overlays": "bg-white/90 backdrop-blur-xl border border-slate-200 shadow-lg rounded-xl"
+  },
+  "components": {
+    "buttons": "Shadcn standard. Primary: bg-blue-700 hover:bg-blue-800 text-white. Use size='sm' for data-dense areas.",
+    "badges": "Use semantic colors from colors.status. Minimal rounding (rounded-md).",
+    "map": {
+      "library": "Leaflet + react-leaflet",
+      "tiles": "CartoDB Positron (Light/Grayscale) so colored markers pop out.",
+      "markers": "Use custom DivIcon for markers with pulsing animations for moving elements.",
+      "popup": "Use Leaflet Popup customized with Tailwind, OR a custom React component absolutely positioned over the map on click."
+    },
+    "kpi_cards": "Grid-based (e.g. grid-cols-5). Each card has subtle border, light padding (p-3), top-right icon, mono-font large value, and a small trend indicator (up/down arrow with status color).",
+    "timeline": "Horizontal stepper. Clean connected lines, filled circles for completed steps, hollow for upcoming."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "weight='duotone' or 'regular' for standard usage. Keeps it technical and modern.",
+    "installation_command": "yarn add @phosphor-icons/react"
+  },
+  "images": {
+    "user_avatar": {
+      "url": "https://images.pexels.com/photos/4797690/pexels-photo-4797690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Professional corporate headshot for user profile in header."
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Setup: Install `leaflet`, `react-leaflet`, and `@phosphor-icons/react`. Use Shadcn for Buttons, Badges, Input (Search), Avatars, Checkboxes, Tabs (if needed for sidebar).",
+    "2. Fonts: Add 'IBM Plex Sans' and 'IBM Plex Mono' via Google Fonts to `index.html`. Apply to Tailwind config.",
+    "3. Layout: Ensure the root app has `h-screen overflow-hidden`. The main wrapper should be a flex layout preventing any page-level scrolling.",
+    "4. Header & Sidebar: Build a clean white header and sidebar. Sidebar active items should have a solid blue border left and light blue background tint.",
+    "5. Map Setup: Implement the center area using `MapContainer` from `react-leaflet`. Set center to Iran coordinates [32.4279, 53.6880] with zoom ~5. Use `url='https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'` for grayscale tiles.",
+    "6. Mock Data & Real-time: Create a mock data generator for 50 trucks, 20 trains, factories, etc. Use `setInterval` or `requestAnimationFrame` to slightly update coordinates of 'In Transit' items every 2-3 seconds. Use `react-leaflet` Marker with `Leaflet.divIcon` to render them as small colored dots or SVG icons.",
+    "7. Interactivity: Clicking a map marker should update state `selectedShipment`, triggering a side-popup (floating card on top of the map) or updating a detailed panel showing origin, destination, ETA, status.",
+    "8. Right Panel: Render 'Critical Events' list. Stack glass/solid cards vertically. Each card needs Severity badge, Owner, ETA Impact, and Action button.",
+    "9. Bottom Panel: Implement the 9 KPI cards in a horizontal flex/grid layout floating above the bottom of the map. Include the Timeline (Loading -> Completed) under the KPIs or as part of the selected shipment details.",
+    "10. Map Layers Toggle: Add a floating control panel (top-right of map or in sidebar) with Checkboxes to filter visible items (Trucks, Rail, Factories, etc.).",
+    "11. Accessibility & Testing: Add `data-testid` to ALL interactive elements (buttons, map markers, sidebar links) and KPI values."
+  ],
+  "accessibility": {
+    "contrast": "Ensure all text over map or gray backgrounds meets 4.5:1 ratio. Text colors should be dark slate or specific dark status colors.",
+    "testing": "MANDATORY: Use `data-testid` on all buttons, tabs, input fields, and dynamic data containers for automated testing."
+  }
+}
