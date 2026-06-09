@@ -56,6 +56,10 @@ Modern web-based Logistics Control Tower Dashboard for a large steel company. Si
   - `Procurement` — hides Road/Rail/Contractors nav; only acts on Inventory Risk + Delayed Shipment; cannot export Events. Locked actions show a lock icon + restricted toast.
   - Preference persists in `localStorage.lct_role`.
 
+## Iteration 3 — P2 features (2026-02)
+- **Optional Full RTL flip** — when Persian is selected, an extra `RTL/LTR` toggle appears in the header. Toggling RTL sets `<html dir="rtl">` and flips physical positions (sidebar→right, right-panel→left, popup/legend/layers panel swap sides, KPI/timeline rows reverse). Switching back to English auto-resets RTL. Persists in `localStorage.lct_rtl`.
+- **XLSX Multi-sheet Workbook export** — new "Full Workbook (XLSX)" item in the export menu. Generates a single `logistics_control_tower_<ts>.xlsx` (~46 KB) via SheetJS with three sheets: **Shipments** (150 rows), **Critical Events** (8 rows), **KPIs** (9 rows). Auto-sized columns. Available to all roles.
+
 ## User Personas
 - **Control Tower Lead** — operational visibility across the entire Iran network, identify exceptions fast
 - **Fleet/Rail Ops Manager** — track active trucks/wagons, dispatch action on delays
@@ -66,7 +70,6 @@ Modern web-based Logistics Control Tower Dashboard for a large steel company. Si
 - **P1** — Persist user layer-toggle preferences in localStorage
 - **P2** — Heatmap overlay for traffic layer
 - **P2** — Backend (FastAPI + MongoDB) for real shipment ingestion + WebSocket live updates
-- **P2** — Full RTL flip option for Persian mode (currently text-only translation)
-- **P3** — XLSX (multi-sheet) export via `xlsx` library
 - **P3** — Real OAuth/JWT-backed roles (replacing the demo switcher)
+- **P3** — Add Arabic & Turkish locales for MENA expansion (i18n infra already in place)
 - **P3** — Notification center drawer with full event history
