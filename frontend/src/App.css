@@ -1,34 +1,68 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.App {
+  height: 100vh;
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Leaflet overrides */
+.leaflet-container {
+  background: #F8FAFC;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  padding: 0;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
-.App-link {
-    color: #61dafb;
+.leaflet-popup-content {
+  margin: 0;
+  padding: 0;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.leaflet-popup-tip {
+  box-shadow: none;
 }
+
+/* Marker pulse animation for in-transit elements */
+.lct-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.lct-pulse {
+  position: relative;
+}
+.lct-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  opacity: 0.6;
+  animation: lct-pulse 1.8s ease-out infinite;
+}
+
+@keyframes lct-pulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+
+/* Hide default leaflet attribution backdrop for cleaner look */
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.6) !important;
+  font-size: 10px !important;
+}
+
+/* Scrollbar */
+.lct-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.lct-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+.lct-scroll::-webkit-scrollbar-track { background: transparent; }
