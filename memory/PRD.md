@@ -47,6 +47,15 @@ Modern web-based Logistics Control Tower Dashboard for a large steel company. Si
 - Status legend overlay
 - Sidebar navigation routes (all routes render the dashboard with different active states)
 
+## Iteration 2 — P3 features (2026-02)
+- **Bilingual EN ⇄ Persian (Farsi)** text-only translation, LTR layout preserved. All UI strings translated (header, sidebar, layers, legend, KPIs, timeline, events, popup). Persists in `localStorage.lct_lang`.
+- **CSV Export** menu in header — Excel-compatible (UTF-8 BOM): `shipments_*.csv` (150 rows, 16 cols), `critical_events_*.csv` (8 rows), `kpis_*.csv` (9 rows).
+- **Role-based access (demo)** — header switcher with 3 personas:
+  - `Ops Lead` (default) — full nav, all event actions, all exports.
+  - `Fleet Manager` — hides Inventory + Analytics nav; cannot act on Inventory Risk; cannot export KPIs.
+  - `Procurement` — hides Road/Rail/Contractors nav; only acts on Inventory Risk + Delayed Shipment; cannot export Events. Locked actions show a lock icon + restricted toast.
+  - Preference persists in `localStorage.lct_role`.
+
 ## User Personas
 - **Control Tower Lead** — operational visibility across the entire Iran network, identify exceptions fast
 - **Fleet/Rail Ops Manager** — track active trucks/wagons, dispatch action on delays
@@ -57,7 +66,7 @@ Modern web-based Logistics Control Tower Dashboard for a large steel company. Si
 - **P1** — Persist user layer-toggle preferences in localStorage
 - **P2** — Heatmap overlay for traffic layer
 - **P2** — Backend (FastAPI + MongoDB) for real shipment ingestion + WebSocket live updates
-- **P2** — Persian (RTL) bilingual mode
-- **P3** — Role-based access (Ops Lead / Driver / Procurement)
-- **P3** — Export shipment list to CSV/Excel
+- **P2** — Full RTL flip option for Persian mode (currently text-only translation)
+- **P3** — XLSX (multi-sheet) export via `xlsx` library
+- **P3** — Real OAuth/JWT-backed roles (replacing the demo switcher)
 - **P3** — Notification center drawer with full event history
