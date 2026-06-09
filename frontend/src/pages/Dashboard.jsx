@@ -98,7 +98,7 @@ export default function Dashboard() {
 
   return (
     <div className="bg-slate-50 text-slate-900 font-sans h-screen overflow-hidden">
-      <Header onSearchChange={setSearch} />
+      <Header onSearchChange={setSearch} shipments={shipments} events={events} kpis={kpis} />
       <Sidebar />
 
       <div className="ml-60 mt-14 h-[calc(100vh-3.5rem)] flex flex-row">

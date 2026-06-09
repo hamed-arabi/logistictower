@@ -2,6 +2,7 @@ import { X, MapPin, Package, Truck, Train, Clock, User, Buildings, ArrowRight } 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { STATUS_COLOR, TIMELINE_STAGES } from '@/data/mockData';
+import { useApp } from '@/context/AppContext';
 
 function fmtETA(iso, hours) {
   const d = new Date(iso);
@@ -11,6 +12,7 @@ function fmtETA(iso, hours) {
 }
 
 export const ShipmentPopup = ({ shipment, onClose, onTrack }) => {
+  const { t } = useApp();
   if (!shipment) return null;
   const status = STATUS_COLOR[shipment.status];
   const eta = fmtETA(shipment.eta, shipment.eta_hours);

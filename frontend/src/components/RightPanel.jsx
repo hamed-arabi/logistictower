@@ -1,15 +1,17 @@
-import { Warning, Clock, Truck, Package, Path, Lightning } from '@phosphor-icons/react';
+import { Warning, Clock, Truck, Package, Path, Lightning, LockKey } from '@phosphor-icons/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
+import { useApp } from '@/context/AppContext';
+import { EVENT_TYPE_KEY } from '@/i18n/translations';
 
 const ICONS = { Clock, Warning, Truck, Package };
 
 const SEVERITY = {
-  high:   { dot: 'bg-red-500',    text: 'text-red-700',    bg: 'bg-red-50',    border: 'border-red-200',    label: 'High' },
-  medium: { dot: 'bg-amber-500',  text: 'text-amber-700',  bg: 'bg-amber-50',  border: 'border-amber-200',  label: 'Medium' },
-  low:    { dot: 'bg-blue-500',   text: 'text-blue-700',   bg: 'bg-blue-50',   border: 'border-blue-200',   label: 'Low' },
+  high:   { dot: 'bg-red-500',    text: 'text-red-700',    bg: 'bg-red-50',    border: 'border-red-200',    labelKey: 'severity_high' },
+  medium: { dot: 'bg-amber-500',  text: 'text-amber-700',  bg: 'bg-amber-50',  border: 'border-amber-200',  labelKey: 'severity_medium' },
+  low:    { dot: 'bg-blue-500',   text: 'text-blue-700',   bg: 'bg-blue-50',   border: 'border-blue-200',   labelKey: 'severity_low' },
 };
 
 function timeAgo(iso) {
@@ -19,6 +21,7 @@ function timeAgo(iso) {
 }
 
 export const RightPanel = ({ events, onSelectEvent }) => {
+  const { t, roleDef } = useApp();
   return (
     <aside
       data-testid="right-panel"
@@ -26,10 +29,10 @@ export const RightPanel = ({ events, onSelectEvent }) => {
     >
       <div className="px-4 py-3 border-b border-slate-200">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">Critical Events</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">{t('events.title')}</span>
           <Badge className="rounded-md bg-red-50 text-red-700 border border-red-200 font-mono text-[10px]">{events.length}</Badge>
         </div>
-        <p className="text-[11px] text-slate-500 mt-1 leading-snug">Real-time exceptions requiring control-tower action.</p>
+        <p className="text-[11px] text-slate-500 mt-1 leading-snug">{t('events.subtitle')}</p>
       </div>
 
       <ScrollArea className="flex-1 lct-scroll">
@@ -37,6 +40,9 @@ export const RightPanel = ({ events, onSelectEvent }) => {
           {events.map((evt) => {
             const Icon = ICONS[evt.icon] || Warning;
             const sev = SEVERITY[evt.severity];
+            const canAct = roleDef.can_act_on.includes(evt.type);
+            const typeKey = EVENT_TYPE_KEY[evt.type];
+            const typeLabel = typeKey ? t(`events.${typeKey}`) : evt.type;
             return (
               <div
                 key={evt.id}
@@ -49,10 +55,10 @@ export const RightPanel = ({ events, onSelectEvent }) => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[12.5px] font-medium text-slate-900 leading-tight">{evt.type}</span>
+                      <span className="text-[12.5px] font-medium text-slate-900 leading-tight">{typeLabel}</span>
                       <Badge className={`rounded-md text-[9px] uppercase tracking-wider ${sev.bg} ${sev.text} ${sev.border} border`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${sev.dot} mr-1`} />
-                        {sev.label}
+                        {t(`events.${sev.labelKey}`)}
                       </Badge>
                     </div>
                     <p className="text-[11.5px] text-slate-600 mt-1 leading-snug line-clamp-2">{evt.description}</p>
@@ -63,24 +69,43 @@ export const RightPanel = ({ events, onSelectEvent }) => {
                     </div>
                     <div className="flex items-center justify-between mt-2.5">
                       <div className="flex items-center gap-2 text-[10.5px]">
-                        <span className="text-slate-500">Owner:</span>
+                        <span className="text-slate-500">{t('events.owner')}:</span>
                         <span className="font-medium text-slate-800">{evt.owner}</span>
                       </div>
                       <span className="text-[10.5px] font-mono text-red-700 bg-red-50 border border-red-200 rounded px-1.5 py-0.5">
-                        +{evt.eta_impact_h}h ETA
+                        +{evt.eta_impact_h}h {t('events.eta_impact')}
                       </span>
                     </div>
                     <Button
                       data-testid={`event-action-${evt.id}`}
                       size="sm"
-                      className="w-full mt-2 h-7 bg-slate-900 hover:bg-slate-800 text-white text-[11px]"
+                      disabled={!canAct}
+                      className={[
+                        'w-full mt-2 h-7 text-[11px]',
+                        canAct
+                          ? 'bg-slate-900 hover:bg-slate-800 text-white'
+                          : 'bg-slate-100 text-slate-400 cursor-not-allowed',
+                      ].join(' ')}
                       onClick={() => {
+                        if (!canAct) {
+                          toast.error(t('events.action_blocked'));
+                          return;
+                        }
                         onSelectEvent?.(evt);
-                        toast.success(`Action dispatched for ${evt.id}`, { description: evt.type });
+                        toast.success(`${t('events.action_dispatched')} ${evt.id}`, { description: typeLabel });
                       }}
                     >
-                      <Lightning size={12} weight="fill" className="mr-1" />
-                      Take Action
+                      {canAct ? (
+                        <>
+                          <Lightning size={12} weight="fill" className="mr-1" />
+                          {t('events.take_action')}
+                        </>
+                      ) : (
+                        <>
+                          <LockKey size={12} weight="fill" className="mr-1" />
+                          {t('events.action_blocked')}
+                        </>
+                      )}
                     </Button>
                   </div>
                 </div>

@@ -1,12 +1,14 @@
 import { CheckCircle, Circle, ArrowsClockwise } from '@phosphor-icons/react';
 import { TIMELINE_STAGES } from '@/data/mockData';
+import { useApp } from '@/context/AppContext';
 
 export const Timeline = ({ activeIndex = 2, counts = {} }) => {
+  const { t } = useApp();
   return (
     <div data-testid="timeline" className="bg-white border border-slate-200 rounded-lg p-3 shadow-sm">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">Today’s Logistics Timeline</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">{t('timeline.title')}</span>
           <ArrowsClockwise size={11} className="text-slate-400" />
         </div>
         <span className="text-[11px] text-slate-500 font-mono">{new Date().toLocaleDateString()}</span>
@@ -36,7 +38,7 @@ export const Timeline = ({ activeIndex = 2, counts = {} }) => {
                 {done ? <CheckCircle size={14} weight="fill" /> : <Circle size={10} weight={active ? 'fill' : 'regular'} />}
               </div>
               <span className={`mt-1.5 text-[11px] font-medium ${active ? 'text-blue-800' : done ? 'text-slate-700' : 'text-slate-500'}`}>
-                {stage}
+                {t(`timeline.${stage}`, stage)}
               </span>
               <span className="text-[10px] font-mono text-slate-400">{counts[stage] ?? '—'}</span>
             </div>

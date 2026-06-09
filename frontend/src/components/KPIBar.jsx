@@ -2,10 +2,12 @@ import {
   Path, Truck, Train, Clock, Warning, Stack, Target, CheckCircle, ChartLine,
   TrendUp, TrendDown
 } from '@phosphor-icons/react';
+import { useApp } from '@/context/AppContext';
 
 const ICONS = { Path, Truck, Train, Clock, Warning, Stack, Target, CheckCircle, ChartLine };
 
 export const KPIBar = ({ kpis }) => {
+  const { t } = useApp();
   return (
     <div data-testid="kpi-bar" className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5">
       {kpis.map((k) => {
@@ -19,7 +21,7 @@ export const KPIBar = ({ kpis }) => {
             className="bg-white border border-slate-200 rounded-lg p-2.5 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className="flex items-start justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500 leading-tight">{k.label}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500 leading-tight">{t(`kpis.${k.id}`, k.label)}</span>
               <span className="w-6 h-6 rounded-md bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                 <Icon size={13} weight="duotone" />
               </span>
