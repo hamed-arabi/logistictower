@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import RoleSwitcher from '@/components/RoleSwitcher';
 import ExportMenu from '@/components/ExportMenu';
+import RTLToggle from '@/components/RTLToggle';
 import { useApp } from '@/context/AppContext';
 
 export const Header = ({ onSearchChange, shipments, events, kpis }) => {
@@ -52,6 +53,7 @@ export const Header = ({ onSearchChange, shipments, events, kpis }) => {
         <RoleSwitcher />
         <ExportMenu shipments={shipments || []} events={events || []} kpis={kpis || []} />
         <LanguageSwitcher />
+        <RTLToggle />
 
         <div className="hidden lg:flex flex-col items-end leading-tight ml-1 pl-2 border-l border-slate-200">
           <span data-testid="header-clock" className="text-sm font-mono font-medium text-slate-900 tabular-nums">{timeStr}</span>

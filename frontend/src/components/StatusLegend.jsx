@@ -12,7 +12,7 @@ export const StatusLegend = () => {
   return (
     <div
       data-testid="status-legend"
-      className="absolute top-3 left-3 z-[400] bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-xl px-3 py-2 flex items-center gap-4"
+      className="absolute top-3 left-3 rtl:left-auto rtl:right-3 z-[400] bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-xl px-3 py-2 flex items-center gap-4"
     >
       <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500 mr-1">{t('legend.title')}</span>
       {entries.map(([k, key]) => (

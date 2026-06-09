@@ -24,7 +24,7 @@ export const Sidebar = () => {
   return (
     <aside
       data-testid="app-sidebar"
-      className="w-60 fixed left-0 top-14 bottom-0 border-r border-slate-200 bg-white/95 z-40 flex flex-col"
+      className="w-60 fixed left-0 rtl:left-auto rtl:right-0 top-14 bottom-0 border-r rtl:border-r-0 rtl:border-l border-slate-200 bg-white/95 z-40 flex flex-col"
     >
       <div className="px-4 pt-5 pb-2">
         <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">{t('nav.operations')}</span>
@@ -44,7 +44,7 @@ export const Sidebar = () => {
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900',
               ].join(' ')}
             >
-              {active && <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-blue-700" />}
+              {active && <span className="absolute left-0 rtl:left-auto rtl:right-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full rtl:rounded-r-none rtl:rounded-l-full bg-blue-700" />}
               <Icon size={18} weight={active ? 'fill' : 'regular'} />
               <span>{t(`nav.${key}`)}</span>
             </Link>

@@ -3,9 +3,10 @@ import {
   DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { DownloadSimple, Table, Warning, ChartBar } from '@phosphor-icons/react';
+import { DownloadSimple, Table, Warning, ChartBar, FileXls } from '@phosphor-icons/react';
 import { useApp } from '@/context/AppContext';
 import { toCSV, downloadCSV, SHIPMENT_COLUMNS, EVENT_COLUMNS, KPI_COLUMNS } from '@/lib/csv';
+import { exportWorkbook } from '@/lib/xlsx';
 import { toast } from 'sonner';
 
 export const ExportMenu = ({ shipments, events, kpis }) => {
@@ -16,20 +17,23 @@ export const ExportMenu = ({ shipments, events, kpis }) => {
       toast.error(t('events.action_blocked'));
       return;
     }
-    let csv = '';
-    let filename = '';
     if (kind === 'shipments') {
-      csv = toCSV(shipments, SHIPMENT_COLUMNS);
-      filename = `shipments_${Date.now()}.csv`;
+      const f = `shipments_${Date.now()}.csv`;
+      downloadCSV(f, toCSV(shipments, SHIPMENT_COLUMNS));
+      toast.success(`${t('export.success')}: ${f}`);
     } else if (kind === 'events') {
-      csv = toCSV(events, EVENT_COLUMNS);
-      filename = `critical_events_${Date.now()}.csv`;
+      const f = `critical_events_${Date.now()}.csv`;
+      downloadCSV(f, toCSV(events, EVENT_COLUMNS));
+      toast.success(`${t('export.success')}: ${f}`);
     } else if (kind === 'kpis') {
-      csv = toCSV(kpis, KPI_COLUMNS);
-      filename = `kpis_${Date.now()}.csv`;
+      const f = `kpis_${Date.now()}.csv`;
+      downloadCSV(f, toCSV(kpis, KPI_COLUMNS));
+      toast.success(`${t('export.success')}: ${f}`);
+    } else if (kind === 'workbook') {
+      const f = `logistics_control_tower_${Date.now()}.xlsx`;
+      exportWorkbook(f, { shipments, events, kpis });
+      toast.success(`${t('export.success')}: ${f}`);
     }
-    downloadCSV(filename, csv);
-    toast.success(`${t('export.success')}: ${filename}`);
   };
 
   return (
@@ -45,7 +49,7 @@ export const ExportMenu = ({ shipments, events, kpis }) => {
           {t('header.export_label')}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">
           {t('header.export_label')}
         </DropdownMenuLabel>
@@ -84,6 +88,19 @@ export const ExportMenu = ({ shipments, events, kpis }) => {
           <div className="flex flex-col leading-tight">
             <span className="text-[13px]">{t('export.kpis')}</span>
             <span className="text-[10px] text-slate-500">{kpis.length} rows</span>
+          </div>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          data-testid="export-workbook"
+          disabled={!roleDef.can_export.includes('workbook')}
+          onClick={() => handleExport('workbook')}
+          className="gap-2"
+        >
+          <FileXls size={14} className="text-emerald-700" />
+          <div className="flex flex-col leading-tight">
+            <span className="text-[13px] font-medium">{t('export.workbook')}</span>
+            <span className="text-[10px] text-slate-500">{t('export.workbook_desc')}</span>
           </div>
         </DropdownMenuItem>
       </DropdownMenuContent>

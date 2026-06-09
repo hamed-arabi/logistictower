@@ -101,7 +101,7 @@ export default function Dashboard() {
       <Header onSearchChange={setSearch} shipments={shipments} events={events} kpis={kpis} />
       <Sidebar />
 
-      <div className="ml-60 mt-14 h-[calc(100vh-3.5rem)] flex flex-row">
+      <div className="ml-60 rtl:ml-0 rtl:mr-60 mt-14 h-[calc(100vh-3.5rem)] flex flex-row">
         {/* Center: Map area */}
         <main className="flex-1 relative flex flex-col bg-slate-50 overflow-hidden">
           <div className="relative flex-1">

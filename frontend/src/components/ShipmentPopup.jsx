@@ -21,7 +21,7 @@ export const ShipmentPopup = ({ shipment, onClose, onTrack }) => {
   return (
     <div
       data-testid="shipment-popup"
-      className="absolute top-3 right-[15.5rem] z-[500] w-[340px] bg-white border border-slate-200 shadow-2xl rounded-xl overflow-hidden"
+      className="absolute top-3 right-[15.5rem] rtl:right-auto rtl:left-[15.5rem] z-[500] w-[340px] bg-white border border-slate-200 shadow-2xl rounded-xl overflow-hidden"
     >
       <div className="flex items-start justify-between px-4 pt-3 pb-2 border-b border-slate-200">
         <div className="flex flex-col">

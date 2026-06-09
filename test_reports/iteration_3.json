@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 3 P2 features (RTL toggle for FA + XLSX multi-sheet workbook export) verified end-to-end via Playwright on the public preview URL. All 9 acceptance criteria pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results": {
+    "rtl_toggle_hidden_in_en": "PASS - count=0 when lang=en",
+    "rtl_toggle_visible_in_fa": "PASS - visible after switching to fa",
+    "rtl_toggle_click_sets_dir_and_persists": "PASS - dir=rtl + localStorage.lct_rtl='1' after click; dir=ltr + lct_rtl='0' after second click",
+    "sidebar_position_rtl": "PASS - sidebar.x=1680 (>960 vw/2) in RTL; right-panel.x=0 (<960)",
+    "status_legend_layers_swap": "PASS - legend.x=1323 / layers.x=260 in RTL (swapped)",
+    "lang_en_auto_resets_rtl": "PASS - switching back to EN sets lct_rtl='0', dir='ltr', and rtl-toggle is removed from DOM",
+    "export_menu_has_4_items": "PASS - export-shipments, export-events, export-kpis, export-workbook all present",
+    "workbook_download": "PASS - file 'logistics_control_tower_<ts>.xlsx' (46488 bytes) is a valid ZIP containing xl/worksheets/sheet1.xml, sheet2.xml, sheet3.xml plus workbook.xml, styles.xml, [Content_Types].xml, etc.",
+    "workbook_enabled_all_roles": "PASS - ops_lead, fleet_manager, procurement all have export-workbook enabled (aria-disabled=null)",
+    "regression_smoke": "PASS - map rendered (iran-map visible), sidebar nav present, CSV shipments export still works for procurement role, language switcher + role switcher still functional"
+  },
+  "test_report_links": ["/app/test_reports/rtl_active.png", "/app/test_reports/downloads/logistics_control_tower_1781005328006.xlsx"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "AppContext.setLangPersisted correctly auto-resets rtl=false when switching away from 'fa' (also persists lct_rtl='0') — matches spec.",
+    "useEffect syncs document.documentElement.dir and lang on every rtl/lang change — works perfectly with Tailwind 3.4.17 built-in rtl: variant (no plugin needed).",
+    "RTLToggle returns null when lang!=='fa', so the button is removed from DOM entirely (not just hidden) — meets spec.",
+    "xlsx.js uses XLSX.writeFile with bookType:'xlsx' + compression:true; produces ~46KB file with 3 worksheets and 150 shipment / 8 event / 9 KPI rows.",
+    "ROLES.ops_lead/fleet_manager/procurement all include 'workbook' in can_export so ExportMenu's disabled prop is never set on export-workbook — matches spec.",
+    "Tailwind rtl: variants applied consistently across Sidebar, Dashboard (ml-60 rtl:ml-0 rtl:mr-60), StatusLegend, MapLayersControl, RightPanel, ShipmentPopup — bounding-box assertions confirm physical position flips.",
+    "Minor (non-blocking): KPIBar uses data-testid='kpi-{id}' (e.g., kpi-active_shipments) not 'kpi-card-{id}'. Test scripts should use prefix 'kpi-' or the specific 'kpi-bar' container."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100%"},
+  "test_credentials": "none required (no login)",
+  "seed_data_creation": "downloaded XLSX at /app/test_reports/downloads/ for verification",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All P2 features validated on https://fleet-command-desk.preview.emergentagent.com. Key flows: (1) lang-switcher-trigger -> lang-option-fa makes rtl-toggle visible; clicking it flips document.documentElement.dir + persists lct_rtl. Bounding-box checks confirm sidebar (app-sidebar) moves to right and right-panel moves to left; status-legend and map-layers-control swap sides. Switching back to lang-option-en hides rtl-toggle and resets lct_rtl='0'. (2) export-menu-trigger now shows 4 items; export-workbook downloads logistics_control_tower_<ts>.xlsx which is a real OOXML zip with xl/worksheets/sheet[1-3].xml — verified via Python zipfile. Workbook is enabled for ALL 3 roles. To capture downloads: `async with page.expect_download() as dl_info; await page.click(...); dl = await dl_info.value; await dl.save_as(path)`. Note KPI testid is 'kpi-{id}' not 'kpi-card-*'.",
+  "rca of the issue": "N/A — no bugs found in iteration 3."
+}

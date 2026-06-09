@@ -25,7 +25,7 @@ export const RightPanel = ({ events, onSelectEvent }) => {
   return (
     <aside
       data-testid="right-panel"
-      className="w-[15.5rem] hidden lg:flex flex-col border-l border-slate-200 bg-white/95"
+      className="w-[15.5rem] hidden lg:flex flex-col border-l rtl:border-l-0 rtl:border-r border-slate-200 bg-white/95"
     >
       <div className="px-4 py-3 border-b border-slate-200">
         <div className="flex items-center justify-between">

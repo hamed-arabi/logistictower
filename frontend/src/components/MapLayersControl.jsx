@@ -19,7 +19,7 @@ export const MapLayersControl = ({ layers, onToggle }) => {
   return (
     <div
       data-testid="map-layers-control"
-      className="absolute top-3 right-3 z-[400] w-56 bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-xl p-3"
+      className="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-[400] w-56 bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-xl p-3"
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">{t('layers.title')}</span>
